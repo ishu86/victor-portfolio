@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--
+    PLACEHOLDER COPY — All marketing copy on this page is draft for the sales demo only.
+    Final wording will be confirmed with the client before the paid build.
+    Company name and domain are unconfirmed; edit SITE_CONFIG below (single source of truth).
+  -->
+  <title>British Bankshare Investment Holdings</title>
+  <meta name="description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#142033",
+            charcoal: "#2A3140",
+            mist: "#F5F4F1",
+            paper: "#FFFFFF",
+            line: "#D8D4CB",
+            gold: "#9A8456",
+            "gold-soft": "#C4B089",
+            navy: "#0E1C2F",
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', "Georgia", "serif"],
+            sans: ['"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
+          },
+          maxWidth: {
+            content: "1120px",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #142033;
+      --charcoal: #2a3140;
+      --mist: #f5f4f1;
+      --paper: #ffffff;
+      --line: #d8d4cb;
+      --gold: #9a8456;
+      --navy: #0e1c2f;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--mist);
+    }
+
+    .font-display {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    /* Soft paper grain — atmosphere without gradient noise */
+    .bg-atmosphere {
+      background-color: var(--mist);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(154, 132, 86, 0.06), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, rgba(14, 28, 47, 0.04), transparent 50%);
+    }
+
+    .hero-sky {
+      background:
+        linear-gradient(180deg, rgba(14, 28, 47, 0.55) 0%, rgba(14, 28, 47, 0.72) 45%, rgba(14, 28, 47, 0.92) 100%),
+        linear-gradient(115deg, #1a2d48 0%, #0e1c2f 55%, #152438 100%);
+    }
+
+    .skyline {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: min(42vh, 360px);
+      pointer-events: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-scrolled {
+      background: rgba(245, 244, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom-color: var(--line);
+    }
+
+    .wordmark-slot {
+      min-width: 180px;
+      min-height: 48px;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      background:
+        linear-gradient(160deg, #e8e4db 0%, #d5d0c4 100%);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-fallback {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      color: rgba(20, 32, 51, 0.35);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(4rem, 12vw, 7rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding-bottom: 8%;
+      user-select: none;
+    }
+
+    input,
+    select,
+    textarea {
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(154, 132, 86, 0.15);
+    }
+
+    .cta-primary {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      background-color: #7f6b42;
+    }
+
+    .cta-primary:active {
+      transform: translateY(1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-atmosphere antialiased">
+  <!--
+    ═══════════════════════════════════════════════════════════════════
+    SITE CONFIG — edit these values only; they populate the page below.
+    ═══════════════════════════════════════════════════════════════════
+  -->
+  <script>
+    window.SITE_CONFIG = {
+      companyName: "British Bankshare Investment Holdings",
+      shortName: "Bankshare",
+      domain: "bankshareholdings.com",
+      city: "London",
+      email: "dcruzvictor@yahoo.com",
+      linkedin: "https://www.linkedin.com/in/victordcruz",
+      linkedinLabel: "linkedin.com/in/victordcruz",
+      principalName: "Victor Dcruz",
+      principalTitle: "Managing Director",
+      // Logo: set useLogo to true and drop file at ./assets/logo.svg (or .png)
+      useLogo: false,
+      logoSrc: "./assets/logo.svg",
+      logoAlt: "British Bankshare Investment Holdings",
+      photoSrc: "./assets/victor.jpg",
+    };
+  </script>
+
+  <!-- Navigation -->
+  <header id="site-nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300">
+    <div class="mx-auto flex max-w-content items-center justify-between gap-6 px-5 py-4 md:px-8">
+      <a href="#top" class="wordmark-slot flex items-center no-underline" aria-label="Home">
+        <!-- Swappable logo slot (~180×48). Flip SITE_CONFIG.useLogo when asset is ready. -->
+        <img
+          id="site-logo"
+          src="./assets/logo.svg"
+          alt=""
+          width="180"
+          height="48"
+          class="hidden h-10 w-[180px] object-contain object-left"
+        />
+        <span id="site-wordmark" class="font-display text-[1.35rem] font-semibold leading-tight tracking-wide text-ink md:text-[1.5rem]">
+          British Bankshare Investment Holdings
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[0.8rem] font-medium tracking-[0.04em] text-charcoal md:flex" aria-label="Primary">
+        <a href="#services" class="hover:text-ink">Services</a>
+        <a href="#how-it-works" class="hover:text-ink">How it works</a>
+        <a href="#about" class="hover:text-ink">About</a>
+        <a href="#contact" class="hover:text-ink">Contact</a>
+        <a href="#contact" class="cta-primary ml-1 rounded-sm bg-gold px-4 py-2 text-white">Enquire</a>
+      </nav>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center border border-line text-ink md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-line bg-mist/95 px-5 py-4 md:hidden" hidden>
+      <nav class="flex flex-col gap-3 text-sm font-medium tracking-wide text-charcoal" aria-label="Mobile">
+        <a href="#services" class="py-1">Services</a>
+        <a href="#how-it-works" class="py-1">How it works</a>
+        <a href="#about" class="py-1">About</a>
+        <a href="#contact" class="py-1">Contact</a>
+        <a href="#contact" class="cta-primary mt-2 inline-block rounded-sm bg-gold px-4 py-2.5 text-center text-white">Enquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero-sky relative flex min-h-[100svh] items-end overflow-hidden text-white" aria-label="Introduction">
+      <!-- London skyline silhouette (original SVG — no external image hotlink) -->
+      <svg class="skyline" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0a1626" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#070f1a" stop-opacity="0.85" />
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="360" fill="url(#skyFade)" />
+        <!-- Simplified Thames-side silhouette: Westminster / City / Shard -->
+        <g fill="#070f1a">
+          <path d="M0 360V248h40v-28h18v28h36v-52h14v-18h10v18h14v52h48v-36h22v36h30v-22h16v22h40v-70l12-8 12 8v70h28v-44h20v44h36V210h8v-90h10v90h8v50h42v-30h24v30h50v-56h18v56h34v-24h20v24h28v-40h16l8-48h6l8 48h16v40h40v-64l14-10 14 10v64h26v-28h18v28h32V200h12v-40h8v40h12v72h44v-48h20v48h38v-22h16v22h30v-36h22v36h40V248h28v112H0z" />
+          <!-- The Shard -->
+          <path d="M980 360V140l22-92 22 92v220z" />
+          <!-- Big Ben / tower -->
+          <path d="M318 360V168h8v-12h18v12h8v192zm12-204h14v10h-14z" />
+          <!-- Dome suggestion -->
+          <path d="M620 248c18-36 54-36 72 0v112H620V248z" />
+        </g>
+        <line x1="0" y1="358" x2="1440" y2="358" stroke="#9A8456" stroke-opacity="0.35" stroke-width="1" />
+      </svg>
+
+      <div class="relative z-10 mx-auto w-full max-w-content px-5 pb-16 pt-32 md:px-8 md:pb-24 md:pt-36">
+        <p id="hero-brand" class="font-display mb-5 text-2xl font-semibold tracking-[0.06em] text-gold-soft md:text-3xl">
+          British Bankshare Investment Holdings
+        </p>
+        <h1 class="font-display max-w-3xl text-[2.35rem] font-semibold leading-[1.12] tracking-tight md:text-5xl lg:text-[3.4rem]">
+          Enabling global trade through banking instruments
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+          We structure and coordinate standby letters of credit, letters of credit, and bank guarantees so cross-border counterparties can proceed with confidence.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="cta-primary inline-block rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-white">
+            Request a consultation
+          </a>
+          <a href="#services" class="text-sm tracking-wide text-white/70 underline-offset-4 hover:text-white hover:underline">
+            View services
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Services -->
+    <section id="services" class="bg-paper">
+      <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-28">
+        <div class="reveal max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">Services</p>
+          <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            Instruments and advisory support
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-charcoal/90 md:text-lg">
+            Facilitation of trade-finance instruments and related structuring through established international banking relationships.
+          </p>
+        </div>
+
+        <ul class="reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" role="list">
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Standby Letters of Credit (SBLCs)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Bank-issued undertakings that support payment or performance obligations.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Letters of Credit (LCs)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Documentary credits that secure settlement between buyer and seller.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Bank Guarantees (BGs)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Guarantees that stand behind contractual or financial commitments.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Project Funding</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Coordination around funding pathways for qualifying cross-border projects.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Trade Finance</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Working capital and instrument support for international goods movement.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Credit Enhancement</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Structures that strengthen a transaction’s credit profile for counterparties.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Provider–Beneficiary structuring</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Alignment of roles, terms, and documentation between provider and beneficiary.</p>
+          </li>
+          <li class="bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">International banking relationships</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Access to issuing-bank relationships across major financial centres.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how-it-works" class="border-y border-line bg-mist">
+      <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-28">
+        <div class="reveal max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">Process</p>
+          <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            How it works
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-charcoal/90 md:text-lg">
+            A clear path from enquiry to bank-to-bank delivery — without unnecessary complexity.
+          </p>
+        </div>
+
+        <ol class="reveal mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <li class="relative">
+            <span class="font-display text-4xl font-semibold text-gold/70">01</span>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">You describe the transaction</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+              Share the parties, instrument type, and commercial context so we can assess fit.
+            </p>
+          </li>
+          <li class="relative">
+            <span class="font-display text-4xl font-semibold text-gold/70">02</span>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">We structure and approach issuing banks</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+              We prepare the structure and engage appropriate international issuing banks for the deal.
+            </p>
+          </li>
+          <li class="relative">
+            <span class="font-display text-4xl font-semibold text-gold/70">03</span>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">Instrument delivered via SWIFT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+              Coordination continues until the instrument is issued bank-to-bank over SWIFT.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. About Victor -->
+    <section id="about" class="bg-paper">
+      <div class="mx-auto grid max-w-content items-center gap-12 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
+        <div class="reveal md:col-span-5">
+          <div class="portrait-frame relative w-full max-w-sm overflow-hidden md:max-w-none">
+            <img
+              id="principal-photo"
+              src="./assets/victor.jpg"
+              alt="Victor Dcruz, Managing Director"
+              width="480"
+              height="600"
+              loading="lazy"
+              class="absolute inset-0"
+            />
+            <div id="photo-fallback" class="portrait-fallback" aria-hidden="true">VD</div>
+          </div>
+        </div>
+
+        <div class="reveal md:col-span-7">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">About</p>
+          <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            Victor Dcruz
+          </h2>
+          <p class="mt-1 text-sm tracking-wide text-charcoal/80">Managing Director</p>
+          <div class="mt-6 space-y-4 text-base leading-relaxed text-charcoal/90 md:text-lg">
+            <p>
+              Victor Dcruz is a financial consultant with more than twenty years of experience advising companies on international banking instruments and provider–beneficiary structures.
+            </p>
+            <p>
+              Known for disciplined, on-time delivery, he works through relationships with international banks across the United Kingdom, Europe, Asia, Asia-Pacific, the Middle East, and Switzerland — with London and Singapore among the principal issuing centres for his mandates.
+            </p>
+            <p>
+              <span data-company>British Bankshare Investment Holdings</span> operates in connection with its UK holding company, Trinity Investments and Finance Ltd.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Trust bar -->
+    <section id="trust" class="bg-navy text-white" aria-label="Credentials">
+      <div class="reveal mx-auto grid max-w-content gap-10 px-5 py-14 md:grid-cols-3 md:gap-8 md:px-8 md:py-16">
+        <div class="text-center md:text-left">
+          <p class="font-display text-3xl font-semibold tracking-tight md:text-4xl">20+ years</p>
+          <p class="mt-2 text-sm text-white/70">Financial consulting experience</p>
+        </div>
+        <div class="text-center md:border-x md:border-white/15 md:px-8 md:text-left">
+          <p class="font-display text-3xl font-semibold tracking-tight md:text-4xl">London · Singapore · Dubai</p>
+          <p class="mt-2 text-sm text-white/70">International reach</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p class="font-display text-3xl font-semibold tracking-tight md:text-4xl">SWIFT delivery</p>
+          <p class="mt-2 text-sm text-white/70">Bank-to-bank instrument transmission</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact" class="bg-mist">
+      <div class="mx-auto grid max-w-content gap-14 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
+        <div class="reveal md:col-span-5">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">Contact</p>
+          <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            Request a consultation
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-charcoal/90">
+            Tell us about the instrument and the parties involved. We will respond to suitable enquiries by email.
+          </p>
+
+          <dl class="mt-10 space-y-5 text-sm">
+            <div>
+              <dt class="text-xs uppercase tracking-[0.14em] text-charcoal/60">Email</dt>
+              <dd class="mt-1">
+                <a id="contact-email" href="mailto:dcruzvictor@yahoo.com" class="text-base text-ink underline-offset-4 hover:underline">
+                  dcruzvictor@yahoo.com
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs uppercase tracking-[0.14em] text-charcoal/60">LinkedIn</dt>
+              <dd class="mt-1">
+                <a id="contact-linkedin" href="https://www.linkedin.com/in/victordcruz" target="_blank" rel="noopener noreferrer" class="text-base text-ink underline-offset-4 hover:underline">
+                  linkedin.com/in/victordcruz
+                </a>
+              </dd>
+            </div>
+            <!-- Phone: not available for demo. Uncomment and fill when confirmed.
+            <div>
+              <dt class="text-xs uppercase tracking-[0.14em] text-charcoal/60">Phone</dt>
+              <dd class="mt-1">
+                <a href="tel:+44XXXXXXXXXX" class="text-base text-ink underline-offset-4 hover:underline">+44 …</a>
+              </dd>
+            </div>
+            -->
+            <div>
+              <dt class="text-xs uppercase tracking-[0.14em] text-charcoal/60">Location</dt>
+              <dd class="mt-1 text-base text-ink">London</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="reveal md:col-span-7">
+          <!-- Demo form — visual only; no backend submission -->
+          <form id="enquiry-form" class="border border-line bg-paper p-6 md:p-8" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block text-sm text-charcoal">
+                <span class="mb-1.5 block text-xs uppercase tracking-[0.12em] text-charcoal/65">Name</span>
+                <input type="text" name="name" autocomplete="name" class="w-full border border-line bg-mist/40 px-3 py-2.5 text-ink" />
+              </label>
+              <label class="block text-sm text-charcoal">
+                <span class="mb-1.5 block text-xs uppercase tracking-[0.12em] text-charcoal/65">Company</span>
+                <input type="text" name="company" autocomplete="organization" class="w-full border border-line bg-mist/40 px-3 py-2.5 text-ink" />
+              </label>
+            </div>
+
+            <label class="mt-5 block text-sm text-charcoal">
+              <span class="mb-1.5 block text-xs uppercase tracking-[0.12em] text-charcoal/65">Email</span>
+              <input type="email" name="email" autocomplete="email" class="w-full border border-line bg-mist/40 px-3 py-2.5 text-ink" />
+            </label>
+
+            <label class="mt-5 block text-sm text-charcoal">
+              <span class="mb-1.5 block text-xs uppercase tracking-[0.12em] text-charcoal/65">Requirement</span>
+              <select name="requirement" class="w-full border border-line bg-mist/40 px-3 py-2.5 text-ink">
+                <option value="">Select an instrument or service</option>
+                <option>Standby Letters of Credit (SBLCs)</option>
+                <option>Letters of Credit (LCs)</option>
+                <option>Bank Guarantees (BGs)</option>
+                <option>Project Funding</option>
+                <option>Trade Finance</option>
+                <option>Credit Enhancement</option>
+                <option>Provider–Beneficiary transaction structuring</option>
+                <option>International banking relationships</option>
+                <option>Other / not sure</option>
+              </select>
+            </label>
+
+            <label class="mt-5 block text-sm text-charcoal">
+              <span class="mb-1.5 block text-xs uppercase tracking-[0.12em] text-charcoal/65">Message</span>
+              <textarea name="message" rows="4" class="w-full resize-y border border-line bg-mist/40 px-3 py-2.5 text-ink" placeholder="Brief outline of the transaction (no confidential details required for a first enquiry)."></textarea>
+            </label>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" class="cta-primary rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-white">
+                Enquire
+              </button>
+              <p id="form-note" class="text-xs text-charcoal/60" aria-live="polite">
+                Demo form — messages are not sent from this page.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white">
+    <div class="mx-auto flex max-w-content flex-col gap-6 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
+      <div>
+        <p id="footer-company" class="font-display text-xl font-semibold tracking-wide">
+          British Bankshare Investment Holdings
+        </p>
+        <p class="mt-1 text-sm text-white/65">London</p>
+        <p id="footer-domain" class="mt-3 text-xs text-white/45">bankshareholdings.com</p>
+      </div>
+      <p class="max-w-md text-xs leading-relaxed text-white/50">
+        <span data-company>British Bankshare Investment Holdings</span> facilitates and structures banking instruments through partner institutions. It is not itself a bank or lender.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var config = window.SITE_CONFIG;
+
+      function applyConfig() {
+        document.title = config.companyName;
+
+        var wordmark = document.getElementById("site-wordmark");
+        var logo = document.getElementById("site-logo");
+        var heroBrand = document.getElementById("hero-brand");
+        var footerCompany = document.getElementById("footer-company");
+        var footerDomain = document.getElementById("footer-domain");
+        var email = document.getElementById("contact-email");
+        var linkedin = document.getElementById("contact-linkedin");
+
+        if (wordmark) wordmark.textContent = config.companyName;
+        if (heroBrand) heroBrand.textContent = config.companyName;
+        if (footerCompany) footerCompany.textContent = config.companyName;
+        if (footerDomain) footerDomain.textContent = config.domain;
+
+        document.querySelectorAll("[data-company]").forEach(function (el) {
+          el.textContent = config.companyName;
+        });
+
+        if (email) {
+          email.textContent = config.email;
+          email.setAttribute("href", "mailto:" + config.email);
+        }
+        if (linkedin) {
+          linkedin.textContent = config.linkedinLabel;
+          linkedin.setAttribute("href", config.linkedin);
+        }
+
+        if (config.useLogo && logo && wordmark) {
+          logo.src = config.logoSrc;
+          logo.alt = config.logoAlt || config.companyName;
+          logo.classList.remove("hidden");
+          wordmark.classList.add("hidden");
+        }
+      }
+
+      applyConfig();
+
+      // Photo: show initials fallback until ./assets/victor.jpg is present
+      var photo = document.getElementById("principal-photo");
+      var fallback = document.getElementById("photo-fallback");
+      if (photo && fallback) {
+        photo.addEventListener("error", function () {
+          photo.style.display = "none";
+          fallback.style.display = "flex";
+        });
+        photo.addEventListener("load", function () {
+          fallback.style.display = "none";
+          photo.style.display = "block";
+        });
+        // If cached error already fired before listeners
+        if (photo.complete && photo.naturalWidth === 0) {
+          photo.style.display = "none";
+          fallback.style.display = "flex";
+        } else if (photo.complete && photo.naturalWidth > 0) {
+          fallback.style.display = "none";
+        }
+      }
+
+      // Nav background on scroll
+      var nav = document.getElementById("site-nav");
+      function onScroll() {
+        if (!nav) return;
+        if (window.scrollY > 24) nav.classList.add("nav-scrolled");
+        else nav.classList.remove("nav-scrolled");
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Mobile menu
+      var toggle = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      function setMenu(open) {
+        if (!toggle || !menu) return;
+        menu.classList.toggle("hidden", !open);
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      if (toggle && menu) {
+        toggle.addEventListener("click", function () {
+          setMenu(menu.hidden);
+        });
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenu(false);
+          });
+        });
+      }
+
+      // Reveal on scroll
+      var nodes = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        nodes.forEach(function (node) {
+          io.observe(node);
+        });
+      } else {
+        nodes.forEach(function (node) {
+          node.classList.add("is-visible");
+        });
+      }
+
+      // Demo form — no submission
+      var form = document.getElementById("enquiry-form");
+      var note = document.getElementById("form-note");
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (note) {
+            note.textContent = "Thank you. In the live site, this enquiry would be sent by email. This demo does not transmit data.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
