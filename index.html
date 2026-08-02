@@ -1,36 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="hybrid">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!--
-    PLACEHOLDER COPY — All marketing copy on this page is draft for the sales demo only.
+    PLACEHOLDER COPY. All marketing copy on this page is draft for the sales demo only.
     Final wording will be confirmed with the client before the paid build.
     Company name and domain are unconfirmed; edit SITE_CONFIG below (single source of truth).
+    Themes live in THEMES; flip with ?design=1 then keys 1/2/3.
   -->
   <title>British Bankshare Investment Holdings</title>
   <meta name="description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="British Bankshare Investment Holdings" />
+  <meta property="og:description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
+  <meta property="og:image" content="./assets/hero-gpt-twilight.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="British Bankshare Investment Holdings" />
+  <meta name="twitter:description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
+  <meta name="twitter:image" content="./assets/hero-gpt-twilight.jpg?v=6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23142033'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23F5F4F1'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ink: "#142033",
-            charcoal: "#2A3140",
-            mist: "#F5F4F1",
-            paper: "#FFFFFF",
-            line: "#D8D4CB",
-            gold: "#9A8456",
-            "gold-soft": "#C4B089",
-            navy: "#0E1C2F",
+            ink: "rgb(var(--ink) / <alpha-value>)",
+            charcoal: "rgb(var(--charcoal) / <alpha-value>)",
+            mist: "rgb(var(--mist) / <alpha-value>)",
+            paper: "rgb(var(--paper) / <alpha-value>)",
+            line: "rgb(var(--line) / <alpha-value>)",
+            gold: "rgb(var(--gold) / <alpha-value>)",
+            "gold-soft": "rgb(var(--gold-soft) / <alpha-value>)",
+            navy: "rgb(var(--navy) / <alpha-value>)",
           },
           fontFamily: {
-            display: ['"Cormorant Garamond"', "Georgia", "serif"],
-            sans: ['"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
+            display: ["var(--font-display)"],
+            sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
           },
           maxWidth: {
             content: "1120px",
@@ -40,14 +50,79 @@
     };
   </script>
   <style>
-    :root {
-      --ink: #142033;
-      --charcoal: #2a3140;
-      --mist: #f5f4f1;
-      --paper: #ffffff;
-      --line: #d8d4cb;
-      --gold: #9a8456;
-      --navy: #0e1c2f;
+    /* Theme tokens — RGB channels so Tailwind opacity modifiers work */
+    :root,
+    [data-theme="heritage"] {
+      --ink: 20 32 51;
+      --charcoal: 42 49 64;
+      --mist: 245 244 241;
+      --paper: 255 255 255;
+      --line: 216 212 203;
+      --gold: 154 132 86;
+      --gold-soft: 196 176 137;
+      --navy: 14 28 47;
+      --accent-hover: 127 107 66;
+      --hero-bg: 7 15 26;
+      --hero-veil-opacity: 0.9;
+      --hero-object-position: center 42%;
+      --font-display: "DM Serif Display", Georgia, serif;
+      --atmosphere-a: 154 132 86;
+      --atmosphere-b: 14 28 47;
+    }
+
+    [data-theme="institutional"] {
+      --ink: 10 22 40;
+      --charcoal: 55 68 86;
+      --mist: 242 244 247;
+      --paper: 255 255 255;
+      --line: 208 213 220;
+      --gold: 122 140 158;
+      --gold-soft: 168 182 196;
+      --navy: 6 16 32;
+      --accent-hover: 90 108 128;
+      --hero-bg: 4 12 24;
+      --hero-veil-opacity: 0.96;
+      --hero-object-position: center 42%;
+      --font-display: "Playfair Display", Georgia, serif;
+      --atmosphere-a: 122 140 158;
+      --atmosphere-b: 6 16 32;
+    }
+
+    [data-theme="modern"] {
+      --ink: 18 18 18;
+      --charcoal: 58 54 50;
+      --mist: 246 244 240;
+      --paper: 255 254 252;
+      --line: 229 224 216;
+      --gold: 158 139 111;
+      --gold-soft: 196 180 156;
+      --navy: 12 12 12;
+      --accent-hover: 120 104 80;
+      --hero-bg: 8 8 8;
+      --hero-veil-opacity: 0.94;
+      --hero-object-position: center 55%;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --atmosphere-a: 158 139 111;
+      --atmosphere-b: 18 18 18;
+    }
+
+    /* Hybrid: Institutional navy/steel + Modern Instrument Serif */
+    [data-theme="hybrid"] {
+      --ink: 10 22 40;
+      --charcoal: 55 68 86;
+      --mist: 243 245 248;
+      --paper: 255 255 255;
+      --line: 208 213 220;
+      --gold: 110 132 156;
+      --gold-soft: 168 186 204;
+      --navy: 6 16 32;
+      --accent-hover: 84 104 126;
+      --hero-bg: 4 12 24;
+      --hero-veil-opacity: 0.94;
+      --hero-object-position: center 55%;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --atmosphere-a: 110 132 156;
+      --atmosphere-b: 6 16 32;
     }
 
     html {
@@ -55,28 +130,39 @@
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--mist);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: rgb(var(--ink));
+      background: rgb(var(--mist));
     }
 
     .font-display {
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    h1.font-display {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    h2.font-display,
+    h3.font-display {
+      letter-spacing: -0.02em;
     }
 
     /* Soft paper grain — atmosphere without gradient noise */
     .bg-atmosphere {
-      background-color: var(--mist);
+      background-color: rgb(var(--mist));
       background-image:
-        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(154, 132, 86, 0.06), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 0% 100%, rgba(14, 28, 47, 0.04), transparent 50%);
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgb(var(--atmosphere-a) / 0.06), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, rgb(var(--atmosphere-b) / 0.04), transparent 50%);
     }
 
     /* ── Cinematic hero: scroll runway + sticky frame ── */
     .hero-stage {
       position: relative;
       height: 165vh;
-      background: #070f1a;
+      background: rgb(var(--hero-bg));
     }
 
     .hero-sticky {
@@ -97,34 +183,38 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 40%;
+      object-position: var(--hero-object-position, center 40%);
       display: block;
       transform: scale(1.12);
     }
 
     .hero-layer--deep img {
-      object-position: center 35%;
       filter: saturate(0.85) contrast(1.05);
     }
 
     .hero-layer--mid {
       inset: auto 0 -8% 0;
       height: 58%;
+      opacity: var(--hero-mid-opacity, 1);
       mask-image: linear-gradient(to top, #000 55%, transparent 100%);
       -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
     }
 
     .hero-layer--mid img {
       object-position: center 70%;
-      filter: brightness(0.55) saturate(0.7);
+      filter:
+        brightness(var(--hero-mid-brightness, 0.55))
+        saturate(var(--hero-mid-saturation, 0.7))
+        blur(var(--hero-mid-blur, 0px));
     }
 
     .hero-veil {
       position: absolute;
       inset: 0;
+      opacity: var(--hero-veil-opacity);
       background:
-        linear-gradient(180deg, rgba(7, 15, 26, 0.45) 0%, rgba(7, 15, 26, 0.28) 35%, rgba(7, 15, 26, 0.55) 70%, rgba(7, 15, 26, 0.92) 100%),
-        linear-gradient(90deg, rgba(7, 15, 26, 0.55) 0%, transparent 55%);
+        linear-gradient(180deg, rgb(var(--hero-bg) / 0.45) 0%, rgb(var(--hero-bg) / 0.28) 35%, rgb(var(--hero-bg) / 0.55) 70%, rgb(var(--hero-bg) / 0.92) 100%),
+        linear-gradient(90deg, rgb(var(--hero-bg) / 0.55) 0%, transparent 55%);
       pointer-events: none;
     }
 
@@ -146,9 +236,63 @@
       will-change: transform, opacity;
     }
 
+    /* Optional lower-left wash for heroes that need it (twilight disables this) */
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--hero-copy-shade-strength, 1);
+      background:
+        radial-gradient(
+          ellipse 82% 72% at 8% 84%,
+          rgb(var(--hero-bg) / var(--hero-copy-shadow-opacity, 0.5)) 0%,
+          rgb(var(--hero-bg) / 0.3) 44%,
+          transparent 74%
+        );
+    }
+
     .hero-copy-inner {
+      position: relative;
+      z-index: 1;
       width: 100%;
       padding-bottom: clamp(3.5rem, 10vh, 6.5rem);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Soft atmospheric shade hugs the eyebrow line only — not the whole upper hero */
+    .hero-eyebrow {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-variant: small-caps;
+      font-feature-settings: "smcp", "c2sc";
+      color: rgb(var(--gold-soft));
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      position: absolute;
+      left: -0.65em;
+      right: -0.65em;
+      top: 50%;
+      height: 1.85em;
+      transform: translateY(-50%);
+      z-index: -1;
+      pointer-events: none;
+      opacity: var(--hero-eyebrow-shade-strength, 0);
+      background: radial-gradient(
+        ellipse 92% 120% at 40% 50%,
+        rgb(var(--hero-bg) / var(--hero-eyebrow-shade-opacity, 0.55)) 0%,
+        rgb(var(--hero-bg) / 0.28) 48%,
+        transparent 78%
+      );
+      filter: blur(10px);
     }
 
     .hero-scroll-cue {
@@ -171,7 +315,7 @@
     .hero-scroll-cue span {
       width: 1px;
       height: 2.25rem;
-      background: linear-gradient(to bottom, rgba(196, 176, 137, 0.9), transparent);
+      background: linear-gradient(to bottom, rgb(var(--gold-soft) / 0.9), transparent);
       animation: cue-pulse 2.2s ease-in-out infinite;
     }
 
@@ -193,6 +337,7 @@
 
     #site-nav {
       color: #fff;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
     }
 
     #site-nav .nav-link {
@@ -213,7 +358,7 @@
     }
 
     #site-nav #mobile-menu {
-      background: rgba(7, 15, 26, 0.96);
+      background: rgb(var(--hero-bg) / 0.96);
       border-color: rgba(255, 255, 255, 0.12);
     }
 
@@ -222,53 +367,55 @@
     }
 
     #site-nav.nav-scrolled {
-      background: rgba(245, 244, 241, 0.92);
+      background: rgb(var(--mist) / 0.92);
       backdrop-filter: blur(10px);
-      border-bottom-color: var(--line);
-      color: var(--ink);
+      border-bottom-color: rgb(var(--line));
+      color: rgb(var(--ink));
+      text-shadow: none;
     }
 
     #site-nav.nav-scrolled .nav-link {
-      color: var(--charcoal);
+      color: rgb(var(--charcoal));
     }
 
     #site-nav.nav-scrolled .nav-link:hover {
-      color: var(--ink);
+      color: rgb(var(--ink));
     }
 
     #site-nav.nav-scrolled #site-wordmark {
-      color: var(--ink);
+      color: rgb(var(--ink));
     }
 
     #site-nav.nav-scrolled #menu-toggle {
-      border-color: var(--line);
-      color: var(--ink);
+      border-color: rgb(var(--line));
+      color: rgb(var(--ink));
     }
 
     #site-nav.nav-scrolled #mobile-menu {
-      background: rgba(245, 244, 241, 0.97);
-      border-color: var(--line);
+      background: rgb(var(--mist) / 0.97);
+      border-color: rgb(var(--line));
     }
 
     #site-nav.nav-scrolled #mobile-menu a {
-      color: var(--charcoal);
+      color: rgb(var(--charcoal));
     }
 
     .wordmark-slot {
-      min-width: 180px;
-      min-height: 48px;
+      min-width: 120px;
+      min-height: 40px;
     }
 
     .portrait-frame {
       aspect-ratio: 4 / 5;
       background:
-        linear-gradient(160deg, #e8e4db 0%, #d5d0c4 100%);
+        linear-gradient(160deg, rgb(var(--line)) 0%, rgb(var(--mist)) 100%);
     }
 
     .portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: var(--portrait-object-position, center center);
     }
 
     .portrait-fallback {
@@ -277,13 +424,21 @@
       justify-content: center;
       width: 100%;
       height: 100%;
-      color: rgba(20, 32, 51, 0.35);
-      font-family: "Cormorant Garamond", Georgia, serif;
+      color: rgb(var(--ink) / 0.35);
+      font-family: var(--font-display);
       font-size: clamp(4rem, 12vw, 7rem);
       font-weight: 600;
       letter-spacing: 0.04em;
       padding-bottom: 8%;
       user-select: none;
+    }
+
+    .service-item {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-item:hover {
+      background-color: rgb(var(--mist) / 0.65);
     }
 
     input,
@@ -295,20 +450,201 @@
     input:focus,
     select:focus,
     textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(154, 132, 86, 0.15);
+      border-color: rgb(var(--gold));
+      box-shadow: 0 0 0 3px rgb(var(--gold) / 0.15);
     }
 
     .cta-primary {
+      background-color: rgb(var(--gold));
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .cta-primary:hover {
-      background-color: #7f6b42;
+      background-color: rgb(var(--accent-hover));
     }
 
     .cta-primary:active {
       transform: translateY(1px);
+    }
+
+    /* Design-mode panel (?design=1): theme + hero dialers */
+    #design-panel {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+      width: min(15.5rem, calc(100vw - 2rem));
+      padding: 0.7rem;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--paper) / 0.96);
+      box-shadow: 0 8px 28px rgb(var(--ink) / 0.12);
+      backdrop-filter: blur(8px);
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    #design-panel.is-visible {
+      display: flex;
+    }
+
+    #design-panel .design-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgb(var(--charcoal) / 0.65);
+      padding: 0 0.15rem;
+    }
+
+    #design-panel .design-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    #design-panel .design-divider {
+      height: 1px;
+      background: rgb(var(--line));
+      margin: 0.15rem 0;
+    }
+
+    #design-panel button {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.42rem 0.5rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgb(var(--ink));
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #design-panel button:hover {
+      background: rgb(var(--mist));
+    }
+
+    #design-panel button.is-active {
+      border-color: rgb(var(--line));
+      background: rgb(var(--mist));
+    }
+
+    #design-panel .theme-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--paper));
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: rgb(var(--charcoal));
+    }
+
+    #design-panel .hero-dialer {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    #design-panel .hero-dialer-btn {
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      justify-content: center;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--mist) / 0.7);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    #design-panel .hero-dialer-status {
+      flex: 1;
+      min-width: 0;
+      padding: 0.35rem 0.4rem;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--mist) / 0.45);
+    }
+
+    #design-panel .hero-dialer-index {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgb(var(--charcoal) / 0.55);
+    }
+
+    #design-panel .hero-dialer-name {
+      display: block;
+      margin-top: 0.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgb(var(--ink));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #design-panel .design-hint {
+      font-size: 0.58rem;
+      line-height: 1.35;
+      color: rgb(var(--charcoal) / 0.55);
+      padding: 0 0.15rem;
+    }
+
+    /* ── Mobile: global overflow lock ── */
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    /* ── Mobile: minimum 44 px touch target for mobile-menu links ── */
+    @media (max-width: 767px) {
+      #mobile-menu nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Hero headline: scale down for ~375-430 px viewports */
+      h1.font-display {
+        font-size: clamp(1.7rem, 7.5vw, 2.5rem);
+      }
+
+      /* Trust bar: prevent long stat labels from overflowing */
+      #trust .font-display {
+        word-break: break-word;
+        overflow-wrap: break-word;
+        font-size: clamp(1.5rem, 6vw, 1.875rem);
+      }
+
+      /* Contact section: stack columns cleanly on mobile */
+      #contact .mx-auto {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      /* Ensure form inputs hit 44 px tall */
+      #enquiry-form input,
+      #enquiry-form select,
+      #enquiry-form textarea {
+        min-height: 44px;
+      }
+    }
+
+    /* ── Services layout: design-panel can toggle back to original 3-col ── */
+    #services-grid[data-layout="original"] {
+      /* 3-col at lg — overrides the default lg:grid-cols-4 via explicit class swap in JS */
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -341,6 +677,7 @@
   <!--
     ═══════════════════════════════════════════════════════════════════
     SITE CONFIG — edit these values only; they populate the page below.
+    THEMES / HERO_IMAGES — design mode: ?design=1 · keys 1-4 themes · [ ] hero dial
     ═══════════════════════════════════════════════════════════════════
   -->
   <script>
@@ -358,10 +695,127 @@
       useLogo: false,
       logoSrc: "./assets/logo.svg",
       logoAlt: "British Bankshare Investment Holdings",
-      photoSrc: "./assets/victor.jpg",
-      // Hero skyline stills (local, free-license Unsplash). Swap files anytime.
-      heroImageDeep: "./assets/london-hero.jpg",
+      photoSrc: "./assets/victor.jpg?v=3",
+      // Portrait crop: "original" = default center center; "face" = face-centered
+      portraitCrop: "original",
+      // Fallback hero; design mode can override via HERO_IMAGES dialer
+      heroImageDeep: "./assets/hero-gpt-twilight.jpg?v=6",
       heroImageMid: "./assets/london-skyline.jpg",
+      heroId: "gpt-twilight",
+      // Default look for client share links (no ?design=1)
+      theme: "hybrid",
+    };
+
+    // Independent hero plates for the design-mode dialer (mix with any theme).
+    window.HERO_IMAGES = [
+      {
+        id: "bridge-gold",
+        key: "q",
+        label: "Bridge gold",
+        deep: "./assets/hero-bridge-gold.jpg",
+        mid: "./assets/london-skyline.jpg",
+        objectPosition: "center 42%",
+        veilOpacity: "0.9",
+      },
+      {
+        id: "thames-dusk",
+        key: "w",
+        label: "Thames dusk",
+        deep: "./assets/london-hero.jpg",
+        mid: "./assets/london-skyline.jpg",
+        objectPosition: "center 42%",
+        veilOpacity: "0.96",
+      },
+      {
+        id: "bridge-aerial",
+        key: "e",
+        label: "Bridge aerial",
+        deep: "./assets/hero-bridge-aerial.jpg",
+        mid: "./assets/london-skyline.jpg",
+        objectPosition: "center 55%",
+        veilOpacity: "0.94",
+      },
+      {
+        id: "gpt-blue-hour",
+        key: "r",
+        label: "GPT blue hour",
+        deep: "./assets/hero-gpt-blue-hour.jpg",
+        mid: null,
+        objectPosition: "center 50%",
+        veilOpacity: "0.55",
+      },
+      {
+        id: "gpt-day",
+        key: "t",
+        label: "GPT daylight",
+        deep: "./assets/hero-gpt-day.jpg",
+        mid: null,
+        objectPosition: "center 50%",
+        veilOpacity: "0.05",
+      },
+      {
+        id: "gpt-twilight",
+        key: "y",
+        label: "GPT twilight",
+        deep: "./assets/hero-gpt-twilight.jpg?v=6",
+        // No Thames mid-plate — eyebrow cloud shade is baked into the photo.
+        mid: null,
+        objectPosition: "45% 52%",
+        veilOpacity: "0.02",
+        // No broad upper/left wash — shade stays on the eyebrow band only.
+        copyShadowOpacity: "0",
+        copyShadeStrength: "0",
+        eyebrowShadeStrength: "0.45",
+        eyebrowShadeOpacity: "0.42",
+      },
+    ];
+
+    // Portrait crop presets — design mode can switch between these in the panel
+    window.PORTRAIT_CROPS = [
+      {
+        id: "original",
+        key: "p",
+        label: "Original",
+        objectPosition: "center center",
+      },
+      {
+        id: "face",
+        key: "P",
+        label: "Face-centred",
+        objectPosition: "center 15%",
+      },
+    ];
+
+    // Themes carry a recommended heroId; dialer can override freely in ?design=1
+    window.THEMES = {
+      heritage: {
+        id: "heritage",
+        key: "1",
+        label: "Heritage",
+        note: "Ivory / ink / gold",
+        heroId: "bridge-gold",
+      },
+      institutional: {
+        id: "institutional",
+        key: "2",
+        label: "Institutional",
+        note: "Navy / steel",
+        heroId: "thames-dusk",
+      },
+      modern: {
+        id: "modern",
+        key: "3",
+        label: "Modern",
+        note: "Near-black / warm white",
+        heroId: "bridge-aerial",
+      },
+      hybrid: {
+        id: "hybrid",
+        key: "4",
+        label: "Hybrid",
+        note: "Navy + Instrument Serif",
+        heroId: "gpt-twilight",
+      },
     };
   </script>
 
@@ -369,7 +823,7 @@
   <header id="site-nav" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300">
     <div class="mx-auto flex max-w-content items-center justify-between gap-6 px-5 py-4 md:px-8">
       <a href="#top" class="wordmark-slot flex items-center no-underline" aria-label="Home">
-        <!-- Swappable logo slot (~180×48). Flip SITE_CONFIG.useLogo when asset is ready. -->
+        <!-- Swappable logo slot. Flip SITE_CONFIG.useLogo when asset is ready. -->
         <img
           id="site-logo"
           src="./assets/logo.svg"
@@ -379,7 +833,7 @@
           class="hidden h-10 w-[180px] object-contain object-left"
         />
         <span id="site-wordmark" class="font-display text-[1.35rem] font-semibold leading-tight tracking-wide text-ink md:text-[1.5rem]">
-          British Bankshare Investment Holdings
+          Bankshare
         </span>
       </a>
 
@@ -388,7 +842,7 @@
         <a href="#how-it-works" class="nav-link">How it works</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
-        <a href="#contact" class="cta-primary ml-1 rounded-sm bg-gold px-4 py-2 text-white">Enquire</a>
+        <a href="#contact" class="cta-primary ml-1 rounded-sm px-4 py-2 text-white">Enquire</a>
       </nav>
 
       <button
@@ -411,20 +865,20 @@
         <a href="#how-it-works" class="py-1">How it works</a>
         <a href="#about" class="py-1">About</a>
         <a href="#contact" class="py-1">Contact</a>
-        <a href="#contact" class="cta-primary mt-2 inline-block rounded-sm bg-gold px-4 py-2.5 text-center text-white">Enquire</a>
+        <a href="#contact" class="cta-primary mt-2 inline-block rounded-sm px-4 py-2.5 text-center text-white">Enquire</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. Hero — cinematic London skyline with scroll parallax -->
+    <!-- 1. Hero: cinematic London skyline with scroll parallax -->
     <section id="hero" class="hero-stage" aria-label="Introduction">
       <div class="hero-sticky">
         <!-- Deep plate: moves slowest (background camera) -->
         <div class="hero-layer hero-layer--deep" data-parallax="0.28" aria-hidden="true">
           <img
             id="hero-img-deep"
-            src="./assets/london-hero.jpg"
+            src="./assets/hero-gpt-twilight.jpg?v=6"
             alt=""
             width="2400"
             height="1600"
@@ -452,17 +906,17 @@
         <!-- Copy sits on top; eases up and fades as the city rolls past -->
         <div class="hero-copy" data-parallax-copy>
           <div class="hero-copy-inner mx-auto max-w-content px-5 md:px-8">
-            <p id="hero-brand" class="font-display mb-5 text-2xl font-semibold tracking-[0.06em] text-gold-soft md:text-3xl">
+            <p id="hero-brand" class="hero-eyebrow mb-5">
               British Bankshare Investment Holdings
             </p>
-            <h1 class="font-display max-w-3xl text-[2.35rem] font-semibold leading-[1.12] tracking-tight md:text-5xl lg:text-[3.4rem]">
+            <h1 class="font-display max-w-3xl text-[2.5rem] font-semibold leading-[1.08] md:text-5xl lg:text-[3.55rem]">
               Enabling global trade through banking instruments
             </h1>
             <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
               We structure and coordinate standby letters of credit, letters of credit, and bank guarantees so cross-border counterparties can proceed with confidence.
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#contact" class="cta-primary inline-block rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-white">
+              <a href="#contact" class="cta-primary inline-block rounded-sm px-6 py-3 text-sm font-medium tracking-wide text-white">
                 Request a consultation
               </a>
               <a href="#services" class="text-sm tracking-wide text-white/70 underline-offset-4 hover:text-white hover:underline">
@@ -492,37 +946,37 @@
           </p>
         </div>
 
-        <ul class="reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" role="list">
-          <li class="bg-paper p-6 md:p-7">
+        <ul id="services-grid" class="reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" role="list">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Standby Letters of Credit (SBLCs)</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Bank-issued undertakings that support payment or performance obligations.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Letters of Credit (LCs)</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Documentary credits that secure settlement between buyer and seller.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Bank Guarantees (BGs)</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Guarantees that stand behind contractual or financial commitments.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Project Funding</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Coordination around funding pathways for qualifying cross-border projects.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Trade Finance</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Working capital and instrument support for international goods movement.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
+          <li class="service-item bg-paper p-6 md:p-7">
             <h3 class="font-display text-xl font-semibold text-ink">Credit Enhancement</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Structures that strengthen a transaction’s credit profile for counterparties.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
-            <h3 class="font-display text-xl font-semibold text-ink">Provider–Beneficiary structuring</h3>
+          <li class="service-item bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Provider-beneficiary fit</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Alignment of roles, terms, and documentation between provider and beneficiary.</p>
           </li>
-          <li class="bg-paper p-6 md:p-7">
-            <h3 class="font-display text-xl font-semibold text-ink">International banking relationships</h3>
+          <li class="service-item bg-paper p-6 md:p-7">
+            <h3 class="font-display text-xl font-semibold text-ink">Banking relationships</h3>
             <p class="mt-2 text-sm leading-relaxed text-charcoal/85">Access to issuing-bank relationships across major financial centres.</p>
           </li>
         </ul>
@@ -538,7 +992,7 @@
             How it works
           </h2>
           <p class="mt-4 text-base leading-relaxed text-charcoal/90 md:text-lg">
-            A clear path from enquiry to bank-to-bank delivery — without unnecessary complexity.
+            A clear path from enquiry to bank-to-bank delivery, without unnecessary complexity.
           </p>
         </div>
 
@@ -575,7 +1029,7 @@
           <div class="portrait-frame relative w-full max-w-sm overflow-hidden md:max-w-none">
             <img
               id="principal-photo"
-              src="./assets/victor.jpg"
+              src="./assets/victor.jpg?v=3"
               alt="Victor Dcruz, Managing Director"
               width="480"
               height="600"
@@ -594,10 +1048,10 @@
           <p class="mt-1 text-sm tracking-wide text-charcoal/80">Managing Director</p>
           <div class="mt-6 space-y-4 text-base leading-relaxed text-charcoal/90 md:text-lg">
             <p>
-              Victor Dcruz is a financial consultant with more than twenty years of experience advising companies on international banking instruments and provider–beneficiary structures.
+              Victor Dcruz is a financial consultant with more than twenty years of experience advising companies on international banking instruments and provider-beneficiary structures.
             </p>
             <p>
-              Known for disciplined, on-time delivery, he works through relationships with international banks across the United Kingdom, Europe, Asia, Asia-Pacific, the Middle East, and Switzerland — with London and Singapore among the principal issuing centres for his mandates.
+              Known for disciplined, on-time delivery, he works through relationships with international banks across the United Kingdom, Europe, Asia, Asia-Pacific, the Middle East, and Switzerland, with London and Singapore among the principal issuing centres for his mandates.
             </p>
             <p>
               <span data-company>British Bankshare Investment Holdings</span> operates in connection with its UK holding company, Trinity Investments and Finance Ltd.
@@ -670,7 +1124,7 @@
         </div>
 
         <div class="reveal md:col-span-7">
-          <!-- Demo form — visual only; no backend submission -->
+          <!-- Demo form: visual only; no backend submission -->
           <form id="enquiry-form" class="border border-line bg-paper p-6 md:p-8" novalidate>
             <div class="grid gap-5 sm:grid-cols-2">
               <label class="block text-sm text-charcoal">
@@ -698,7 +1152,7 @@
                 <option>Project Funding</option>
                 <option>Trade Finance</option>
                 <option>Credit Enhancement</option>
-                <option>Provider–Beneficiary transaction structuring</option>
+                <option>Provider-beneficiary transaction structuring</option>
                 <option>International banking relationships</option>
                 <option>Other / not sure</option>
               </select>
@@ -710,11 +1164,11 @@
             </label>
 
             <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <button type="submit" class="cta-primary rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-white">
+              <button type="submit" class="cta-primary rounded-sm px-6 py-3 text-sm font-medium tracking-wide text-white">
                 Enquire
               </button>
               <p id="form-note" class="text-xs text-charcoal/60" aria-live="polite">
-                Demo form — messages are not sent from this page.
+                Demo form. Messages are not sent from this page.
               </p>
             </div>
           </form>
@@ -731,16 +1185,392 @@
         </p>
         <p class="mt-1 text-sm text-white/65">London</p>
         <p id="footer-domain" class="mt-3 text-xs text-white/45">bankshareholdings.com</p>
+        <p id="footer-copy" class="mt-4 text-xs text-white/40">© <span id="footer-year">2026</span> <span data-company>British Bankshare Investment Holdings</span></p>
       </div>
       <p class="max-w-md text-xs leading-relaxed text-white/50">
-        <span data-company>British Bankshare Investment Holdings</span> facilitates and structures banking instruments through partner institutions. It is not itself a bank or lender.
+        <span data-company>British Bankshare Investment Holdings</span> facilitates and structures banking instruments through partner institutions. It is not a bank or lender.
       </p>
     </div>
   </footer>
 
+  <!-- Visible only with ?design=1 — mix any look with any hero -->
+  <div id="design-panel" aria-hidden="true">
+    <div class="design-group" role="group" aria-label="Theme presets">
+      <div class="design-label">Look</div>
+      <button type="button" data-theme-id="heritage" aria-pressed="false">
+        <span class="theme-key">1</span>
+        <span>Heritage</span>
+      </button>
+      <button type="button" data-theme-id="institutional" aria-pressed="false">
+        <span class="theme-key">2</span>
+        <span>Institutional</span>
+      </button>
+      <button type="button" data-theme-id="modern" aria-pressed="false">
+        <span class="theme-key">3</span>
+        <span>Modern</span>
+      </button>
+      <button type="button" data-theme-id="hybrid" aria-pressed="true">
+        <span class="theme-key">4</span>
+        <span>Hybrid</span>
+      </button>
+    </div>
+
+    <div class="design-divider" aria-hidden="true"></div>
+
+    <div class="design-group" role="group" aria-label="Hero image dialer">
+      <div class="design-label">Hero</div>
+      <div class="hero-dialer">
+        <button type="button" id="hero-prev" class="hero-dialer-btn" aria-label="Previous hero">‹</button>
+        <div class="hero-dialer-status" aria-live="polite">
+          <span class="hero-dialer-index" id="hero-dialer-index">6 / 6</span>
+          <span class="hero-dialer-name" id="hero-dialer-name">GPT twilight</span>
+        </div>
+        <button type="button" id="hero-next" class="hero-dialer-btn" aria-label="Next hero">›</button>
+      </div>
+      <button type="button" data-hero-id="bridge-gold" aria-pressed="false">
+        <span class="theme-key">Q</span>
+        <span>Bridge gold</span>
+      </button>
+      <button type="button" data-hero-id="thames-dusk" aria-pressed="false">
+        <span class="theme-key">W</span>
+        <span>Thames dusk</span>
+      </button>
+      <button type="button" data-hero-id="bridge-aerial" aria-pressed="false">
+        <span class="theme-key">E</span>
+        <span>Bridge aerial</span>
+      </button>
+      <button type="button" data-hero-id="gpt-blue-hour" aria-pressed="false">
+        <span class="theme-key">R</span>
+        <span>GPT blue hour</span>
+      </button>
+      <button type="button" data-hero-id="gpt-day" aria-pressed="false">
+        <span class="theme-key">T</span>
+        <span>GPT daylight</span>
+      </button>
+      <button type="button" data-hero-id="gpt-twilight" aria-pressed="true">
+        <span class="theme-key">Y</span>
+        <span>GPT twilight</span>
+      </button>
+      <p class="design-hint">1–4 look · Q/W/E/R/T/Y or [ ] hero · P portrait</p>
+    </div>
+
+    <div class="design-divider" aria-hidden="true"></div>
+
+    <div class="design-group" role="group" aria-label="Portrait crop">
+      <div class="design-label">Portrait</div>
+      <button type="button" data-portrait-crop="original" aria-pressed="true">
+        <span class="theme-key">P</span>
+        <span>Original</span>
+      </button>
+      <button type="button" data-portrait-crop="face" aria-pressed="false">
+        <span class="theme-key">⇧P</span>
+        <span>Face-centred</span>
+      </button>
+    </div>
+
+    <div class="design-divider" aria-hidden="true"></div>
+
+    <div class="design-group" role="group" aria-label="Services grid layout">
+      <div class="design-label">Services</div>
+      <button type="button" data-services-layout="balanced" aria-pressed="true">
+        <span class="theme-key">B</span>
+        <span>Balanced (4-col)</span>
+      </button>
+      <button type="button" data-services-layout="original" aria-pressed="false">
+        <span class="theme-key">O</span>
+        <span>Original (3-col)</span>
+      </button>
+    </div>
+  </div>
+
   <script>
     (function () {
       var config = window.SITE_CONFIG;
+      var themes = window.THEMES;
+      var heroes = window.HERO_IMAGES || [];
+      var portraitCrops = window.PORTRAIT_CROPS || [];
+      var designMode = false;
+      var currentHeroId = (config && config.heroId) || "gpt-twilight";
+      var heroLocked = false; // once user dials a hero, theme changes keep it
+      var currentPortraitCropId = (config && config.portraitCrop) || "original";
+
+      try {
+        designMode = new URLSearchParams(window.location.search).get("design") === "1";
+      } catch (e) {
+        designMode = false;
+      }
+
+      function findHero(heroId) {
+        for (var i = 0; i < heroes.length; i++) {
+          if (heroes[i].id === heroId) return heroes[i];
+        }
+        return heroes[0] || null;
+      }
+
+      function heroIndex(heroId) {
+        for (var i = 0; i < heroes.length; i++) {
+          if (heroes[i].id === heroId) return i;
+        }
+        return 0;
+      }
+
+      function applyHero(heroId, options) {
+        options = options || {};
+        var hero = findHero(heroId);
+        if (!hero) return;
+        currentHeroId = hero.id;
+        config.heroId = hero.id;
+        config.heroImageDeep = hero.deep;
+        config.heroImageMid = hero.mid || null;
+
+        var root = document.documentElement;
+        if (hero.objectPosition) root.style.setProperty("--hero-object-position", hero.objectPosition);
+        if (hero.veilOpacity) root.style.setProperty("--hero-veil-opacity", hero.veilOpacity);
+        root.style.setProperty("--hero-mid-opacity", hero.midOpacity || "1");
+        root.style.setProperty("--hero-mid-brightness", hero.midBrightness || "0.55");
+        root.style.setProperty("--hero-mid-saturation", hero.midSaturation || "0.7");
+        root.style.setProperty("--hero-mid-blur", hero.midBlur || "0px");
+        root.style.setProperty("--hero-copy-shadow-opacity", hero.copyShadowOpacity || "0.5");
+        root.style.setProperty("--hero-copy-shade-strength", hero.copyShadeStrength || "1");
+        root.style.setProperty("--hero-eyebrow-shade-strength", hero.eyebrowShadeStrength || "0");
+        root.style.setProperty("--hero-eyebrow-shade-opacity", hero.eyebrowShadeOpacity || "0.55");
+
+        var heroDeep = document.getElementById("hero-img-deep");
+        var heroMid = document.getElementById("hero-img-mid");
+        if (heroDeep) heroDeep.src = hero.deep;
+        if (heroMid) {
+          var midLayer = heroMid.closest(".hero-layer");
+          if (hero.mid) {
+            heroMid.src = hero.mid;
+            if (midLayer) midLayer.style.display = "";
+          } else if (midLayer) {
+            midLayer.style.display = "none";
+          }
+        }
+
+        var heroPath = (hero.deep || "./assets/london-hero.jpg").replace(/^\.\//, "/");
+        var absImage = window.location.origin + heroPath;
+        ["meta[property=\"og:image\"]", "meta[name=\"twitter:image\"]"].forEach(function (sel) {
+          var el = document.querySelector(sel);
+          if (el) el.setAttribute("content", absImage);
+        });
+
+        var idx = heroIndex(hero.id);
+        var indexEl = document.getElementById("hero-dialer-index");
+        var nameEl = document.getElementById("hero-dialer-name");
+        if (indexEl) indexEl.textContent = (idx + 1) + " / " + heroes.length;
+        if (nameEl) nameEl.textContent = hero.label;
+
+        var panel = document.getElementById("design-panel");
+        if (panel) {
+          panel.querySelectorAll("[data-hero-id]").forEach(function (btn) {
+            var active = btn.getAttribute("data-hero-id") === hero.id;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+
+        if (designMode && options.persist !== false) {
+          try {
+            sessionStorage.setItem("bankshare-hero-v9", hero.id);
+          } catch (e) {}
+        }
+      }
+
+      function cycleHero(delta) {
+        if (!heroes.length) return;
+        var next = (heroIndex(currentHeroId) + delta + heroes.length) % heroes.length;
+        heroLocked = true;
+        applyHero(heroes[next].id);
+      }
+
+      function applyTheme(themeId, options) {
+        options = options || {};
+        if (!themes[themeId]) themeId = "hybrid";
+        document.documentElement.setAttribute("data-theme", themeId);
+        config.theme = themeId;
+
+        // Theme suggests a hero unless the user has dialed one in design mode
+        if (!heroLocked || options.forceHero) {
+          var suggested = themes[themeId].heroId || config.heroId;
+          applyHero(suggested, { persist: designMode });
+        }
+
+        if (designMode) {
+          try {
+            sessionStorage.setItem("bankshare-theme", themeId);
+          } catch (e) {}
+        }
+
+        var panel = document.getElementById("design-panel");
+        if (panel) {
+          panel.querySelectorAll("[data-theme-id]").forEach(function (btn) {
+            var active = btn.getAttribute("data-theme-id") === themeId;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+      }
+
+      function findPortraitCrop(cropId) {
+        for (var i = 0; i < portraitCrops.length; i++) {
+          if (portraitCrops[i].id === cropId) return portraitCrops[i];
+        }
+        return portraitCrops[0] || null;
+      }
+
+      function applyServicesLayout(layoutId) {
+        var grid = document.getElementById("services-grid");
+        if (!grid) return;
+        var isOriginal = layoutId === "original";
+        // Swap between Tailwind responsive col classes
+        if (isOriginal) {
+          grid.classList.remove("lg:grid-cols-4");
+          grid.classList.add("lg:grid-cols-3");
+        } else {
+          grid.classList.remove("lg:grid-cols-3");
+          grid.classList.add("lg:grid-cols-4");
+        }
+        var panel = document.getElementById("design-panel");
+        if (panel) {
+          panel.querySelectorAll("[data-services-layout]").forEach(function (btn) {
+            var active = btn.getAttribute("data-services-layout") === layoutId;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+      }
+
+      function applyPortraitCrop(cropId, options) {
+        options = options || {};
+        var crop = findPortraitCrop(cropId);
+        if (!crop) return;
+        currentPortraitCropId = crop.id;
+        document.documentElement.style.setProperty("--portrait-object-position", crop.objectPosition);
+
+        if (designMode && options.persist !== false) {
+          try { sessionStorage.setItem("bankshare-portrait-crop", crop.id); } catch (e) {}
+        }
+
+        var panel = document.getElementById("design-panel");
+        if (panel) {
+          panel.querySelectorAll("[data-portrait-crop]").forEach(function (btn) {
+            var active = btn.getAttribute("data-portrait-crop") === crop.id;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+      }
+
+      function resolveInitialPortraitCrop() {
+        if (designMode) {
+          try {
+            var stored = sessionStorage.getItem("bankshare-portrait-crop");
+            if (stored && findPortraitCrop(stored)) return stored;
+          } catch (e) {}
+        }
+        return (config && config.portraitCrop) || "original";
+      }
+
+      function resolveInitialTheme() {
+        if (designMode) {
+          try {
+            var stored = sessionStorage.getItem("bankshare-theme");
+            if (stored && themes[stored]) return stored;
+          } catch (e) {}
+        }
+        return (config && config.theme && themes[config.theme]) ? config.theme : "hybrid";
+      }
+
+      function resolveInitialHero(themeId) {
+        if (designMode) {
+          try {
+            var storedHero = sessionStorage.getItem("bankshare-hero-v9");
+            if (storedHero && findHero(storedHero)) {
+              heroLocked = true;
+              return storedHero;
+            }
+          } catch (e) {}
+        }
+        var theme = themes[themeId];
+        return (theme && theme.heroId) || config.heroId || "gpt-twilight";
+      }
+
+      var initialTheme = resolveInitialTheme();
+      var initialHero = resolveInitialHero(initialTheme);
+      var initialPortraitCrop = resolveInitialPortraitCrop();
+      applyTheme(initialTheme, { forceHero: false });
+      applyHero(initialHero);
+      applyPortraitCrop(initialPortraitCrop);
+
+      var panel = document.getElementById("design-panel");
+      if (designMode && panel) {
+        panel.classList.add("is-visible");
+        panel.setAttribute("aria-hidden", "false");
+
+        panel.querySelectorAll("[data-theme-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(btn.getAttribute("data-theme-id"));
+          });
+        });
+
+        panel.querySelectorAll("[data-hero-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            heroLocked = true;
+            applyHero(btn.getAttribute("data-hero-id"));
+          });
+        });
+
+        panel.querySelectorAll("[data-portrait-crop]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyPortraitCrop(btn.getAttribute("data-portrait-crop"));
+          });
+        });
+
+        panel.querySelectorAll("[data-services-layout]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyServicesLayout(btn.getAttribute("data-services-layout"));
+          });
+        });
+
+        var prev = document.getElementById("hero-prev");
+        var next = document.getElementById("hero-next");
+        if (prev) prev.addEventListener("click", function () { cycleHero(-1); });
+        if (next) next.addEventListener("click", function () { cycleHero(1); });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+          var tag = (event.target && event.target.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (event.target && event.target.isContentEditable)) return;
+
+          var themeMap = { "1": "heritage", "2": "institutional", "3": "modern", "4": "hybrid" };
+          if (themeMap[event.key]) {
+            event.preventDefault();
+            applyTheme(themeMap[event.key]);
+            return;
+          }
+
+          var heroMap = { q: "bridge-gold", w: "thames-dusk", e: "bridge-aerial", r: "gpt-blue-hour", t: "gpt-day", y: "gpt-twilight", Q: "bridge-gold", W: "thames-dusk", E: "bridge-aerial", R: "gpt-blue-hour", T: "gpt-day", Y: "gpt-twilight" };
+          if (heroMap[event.key]) {
+            event.preventDefault();
+            heroLocked = true;
+            applyHero(heroMap[event.key]);
+            return;
+          }
+
+          if (event.key === "[" || event.key === "]") {
+            event.preventDefault();
+            cycleHero(event.key === "]" ? 1 : -1);
+            return;
+          }
+
+          // p = toggle portrait crop between original and face-centred
+          if (event.key === "p" || event.key === "P") {
+            event.preventDefault();
+            applyPortraitCrop(currentPortraitCropId === "original" ? "face" : "original");
+          }
+        });
+      }
 
       function applyConfig() {
         document.title = config.companyName;
@@ -750,13 +1580,16 @@
         var heroBrand = document.getElementById("hero-brand");
         var footerCompany = document.getElementById("footer-company");
         var footerDomain = document.getElementById("footer-domain");
+        var footerYear = document.getElementById("footer-year");
         var email = document.getElementById("contact-email");
         var linkedin = document.getElementById("contact-linkedin");
+        var photo = document.getElementById("principal-photo");
 
-        if (wordmark) wordmark.textContent = config.companyName;
+        if (wordmark) wordmark.textContent = config.shortName || config.companyName;
         if (heroBrand) heroBrand.textContent = config.companyName;
         if (footerCompany) footerCompany.textContent = config.companyName;
         if (footerDomain) footerDomain.textContent = config.domain;
+        if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
         document.querySelectorAll("[data-company]").forEach(function (el) {
           el.textContent = config.companyName;
@@ -778,36 +1611,42 @@
           wordmark.classList.add("hidden");
         }
 
-        var heroDeep = document.getElementById("hero-img-deep");
-        var heroMid = document.getElementById("hero-img-mid");
-        if (heroDeep && config.heroImageDeep) heroDeep.src = config.heroImageDeep;
-        if (heroMid && config.heroImageMid) heroMid.src = config.heroImageMid;
+        if (photo && config.photoSrc) photo.src = config.photoSrc;
+
+        var metaMap = [
+          ['meta[property="og:title"]', config.companyName],
+          ['meta[property="og:description"]', document.querySelector('meta[name="description"]').getAttribute("content")],
+          ['meta[name="twitter:title"]', config.companyName],
+        ];
+        metaMap.forEach(function (pair) {
+          var el = document.querySelector(pair[0]);
+          if (el) el.setAttribute("content", pair[1]);
+        });
       }
 
       applyConfig();
 
-      // Photo: show initials fallback until ./assets/victor.jpg is present
+      // Photo: show initials fallback until portrait asset loads
       var photo = document.getElementById("principal-photo");
       var fallback = document.getElementById("photo-fallback");
       if (photo && fallback) {
-        photo.addEventListener("error", function () {
-          photo.style.display = "none";
-          fallback.style.display = "flex";
-        });
-        photo.addEventListener("load", function () {
+        function showPhoto() {
           fallback.style.display = "none";
           photo.style.display = "block";
-        });
-        // If cached error already fired before listeners
-        if (photo.complete && photo.naturalWidth === 0) {
+        }
+        function showFallback() {
           photo.style.display = "none";
           fallback.style.display = "flex";
-        } else if (photo.complete && photo.naturalWidth > 0) {
-          fallback.style.display = "none";
+        }
+        photo.addEventListener("error", showFallback);
+        photo.addEventListener("load", showPhoto);
+        if (photo.complete) {
+          if (photo.naturalWidth > 0) showPhoto();
+          else if (photo.currentSrc) showFallback();
         }
       }
 
-      // Cinematic parallax — layers drift at different rates as you scroll the hero runway
+      // Cinematic parallax: layers drift at different rates as you scroll the hero runway
       var heroStage = document.getElementById("hero");
       var parallaxLayers = document.querySelectorAll("[data-parallax]");
       var parallaxCopy = document.querySelector("[data-parallax-copy]");
@@ -828,7 +1667,6 @@
         var stageH = heroStage.offsetHeight;
         var viewH = window.innerHeight || 1;
         var travel = Math.max(stageH - viewH, 1);
-        // 0 at top of page → 1 when sticky hero has finished its runway
         var progress = clamp((-rect.top) / travel, 0, 1);
 
         if (!reduceMotion) {
@@ -851,7 +1689,6 @@
           }
         }
 
-        // Nav flips to light theme once the dark hero is mostly past
         if (nav) {
           if (progress > 0.72 || window.scrollY > viewH * 0.85) nav.classList.add("nav-scrolled");
           else nav.classList.remove("nav-scrolled");
@@ -913,7 +1750,7 @@
         });
       }
 
-      // Demo form — no submission
+      // Demo form: no submission
       var form = document.getElementById("enquiry-form");
       var note = document.getElementById("form-note");
       if (form) {
