@@ -12,6 +12,7 @@ window.SITE_CONFIG = { ... }
 
 ## Assets
 
+- Hero: `assets/london-hero.jpg` + `assets/london-skyline.jpg` (parallax plates)
 - Portrait: drop `assets/victor.jpg` (4:5). Initials show until then.
 - Logo: drop `assets/logo.svg`, set `useLogo: true` in `SITE_CONFIG`.
 
@@ -20,6 +21,7 @@ window.SITE_CONFIG = { ... }
 - One HTML file
 - Tailwind CSS via CDN
 - One Google font (Cormorant Garamond) + system sans
+- Cinematic hero: sticky frame + multi-layer scroll parallax
 - Form is visual only (no backend)
 
 ## Out of scope for this demo
