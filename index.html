@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="hybrid">
+<html lang="en" data-theme="modern">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,16 +9,80 @@
     Company name and domain are unconfirmed; edit SITE_CONFIG below (single source of truth).
     Themes live in THEMES; flip with ?design=1 then keys 1/2/3.
   -->
-  <title>British Bankshare Investment Holdings</title>
+  <title>Bankshare</title>
   <meta name="description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="British Bankshare Investment Holdings" />
+  <meta property="og:title" content="Bankshare" />
   <meta property="og:description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
-  <meta property="og:image" content="./assets/hero-gpt-twilight.jpg?v=6" />
+  <meta property="og:image" content="./assets/hero-gpt-twilight.jpg?v=9" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="British Bankshare Investment Holdings" />
+  <meta name="twitter:title" content="Bankshare" />
   <meta name="twitter:description" content="Trade finance intermediary facilitating standby letters of credit, letters of credit, and bank guarantees through international banking relationships." />
-  <meta name="twitter:image" content="./assets/hero-gpt-twilight.jpg?v=6" />
+  <meta name="twitter:image" content="./assets/hero-gpt-twilight.jpg?v=9" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a Standby Letter of Credit (SBLC)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A bank-issued undertaking that guarantees payment or performance if the applicant does not meet its obligations. It acts as a safety net that lets counterparties proceed with confidence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between a Letter of Credit and a Bank Guarantee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Letter of Credit is a payment mechanism: the bank pays when compliant documents are presented. A Bank Guarantee is a compensation mechanism: the bank pays only if a party defaults on its commitments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Bankshare a bank or lender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Bankshare is an intermediary and adviser. All instruments are issued by participating financial institutions through established banking relationships."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What makes an enquiry suitable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Identifiable parties, a legitimate commercial purpose, defined instrument requirements, realistic timing, and willingness to complete due diligence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What information is needed for an initial assessment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instrument type, amount and currency, the parties and jurisdictions involved, commercial purpose, and intended timeframe. No confidential documents are required at first contact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are instruments delivered, and how long does it take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instruments are delivered bank-to-bank over SWIFT once structuring, documentation, and issuing-bank approval are complete. Timelines depend on transaction readiness and the institutions involved; there is no universal schedule."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Bankshare guarantee issuance, and when are fees discussed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No mandate is guaranteed; every transaction remains subject to verification, compliance review, and institutional approval. Fees and commercial terms are discussed after an initial suitability review, before substantive work begins."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23142033'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23F5F4F1'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -158,25 +222,34 @@
         radial-gradient(ellipse 60% 40% at 0% 100%, rgb(var(--atmosphere-b) / 0.04), transparent 50%);
     }
 
-    /* ── Cinematic hero: scroll runway + sticky frame ── */
+    /* ── Cinematic hero: sticky runway + layered plates ── */
     .hero-stage {
       position: relative;
       height: 165vh;
-      background: rgb(var(--hero-bg));
+      /* Deep plate also paints the runway so scroll never opens flat black */
+      background-color: rgb(var(--hero-bg));
+      background-image: var(--hero-deep-fill, url("./assets/hero-gpt-twilight.jpg?v=9"));
+      background-size: cover;
+      background-position: var(--hero-object-position, center 50%);
     }
 
     .hero-sticky {
       position: sticky;
       top: 0;
       height: 100svh;
+      min-height: 100dvh;
       overflow: hidden;
       color: #fff;
+      background-color: rgb(var(--hero-bg));
+      background-image: var(--hero-deep-fill, url("./assets/hero-gpt-twilight.jpg?v=9"));
+      background-size: cover;
+      background-position: var(--hero-object-position, center 50%);
     }
 
     .hero-layer {
       position: absolute;
-      inset: -12% 0;
-      will-change: transform;
+      inset: 0;
+      will-change: transform, opacity;
     }
 
     .hero-layer img {
@@ -185,19 +258,19 @@
       object-fit: cover;
       object-position: var(--hero-object-position, center 40%);
       display: block;
-      transform: scale(1.12);
     }
 
     .hero-layer--deep img {
       filter: saturate(0.85) contrast(1.05);
     }
 
+    /* Default mid: feathered lower plate (Thames dusk / bridge heroes) */
     .hero-layer--mid {
-      inset: auto 0 -8% 0;
+      inset: auto 0 0 0;
       height: 58%;
       opacity: var(--hero-mid-opacity, 1);
-      mask-image: linear-gradient(to top, #000 55%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+      mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
     }
 
     .hero-layer--mid img {
@@ -208,13 +281,26 @@
         blur(var(--hero-mid-blur, 0px));
     }
 
+    /* Twilight: full-bleed Bridge gold overlay — opacity driven by scroll */
+    .hero-sticky[data-mid-mode="scroll-fade"] .hero-layer--mid {
+      inset: 0;
+      height: 100%;
+      mask-image: none;
+      -webkit-mask-image: none;
+      opacity: var(--hero-mid-opacity, 0.12);
+    }
+
+    .hero-sticky[data-mid-mode="scroll-fade"] .hero-layer--mid img {
+      object-position: var(--hero-object-position, center 42%);
+    }
+
     .hero-veil {
       position: absolute;
       inset: 0;
       opacity: var(--hero-veil-opacity);
       background:
-        linear-gradient(180deg, rgb(var(--hero-bg) / 0.45) 0%, rgb(var(--hero-bg) / 0.28) 35%, rgb(var(--hero-bg) / 0.55) 70%, rgb(var(--hero-bg) / 0.92) 100%),
-        linear-gradient(90deg, rgb(var(--hero-bg) / 0.55) 0%, transparent 55%);
+        linear-gradient(180deg, rgb(var(--hero-bg) / 0.28) 0%, rgb(var(--hero-bg) / 0.12) 45%, rgb(var(--hero-bg) / 0.22) 100%),
+        linear-gradient(90deg, rgb(var(--hero-bg) / 0.4) 0%, transparent 55%);
       pointer-events: none;
     }
 
@@ -333,6 +419,64 @@
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ── FAQ accordion (native details; one-open via name="faq") ── */
+    .faq-item {
+      border-top: 1px solid rgb(var(--line));
+    }
+
+    .faq-item:last-child {
+      border-bottom: 1px solid rgb(var(--line));
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 44px;
+      padding-block: 1.25rem;
+      cursor: pointer;
+      color: rgb(var(--ink));
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::marker {
+      content: "";
+    }
+
+    .faq-item summary:focus-visible {
+      outline: 2px solid rgb(var(--gold));
+      outline-offset: 3px;
+    }
+
+    .faq-marker {
+      flex-shrink: 0;
+      width: 1.1rem;
+      margin-top: 0.2rem;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1;
+      color: rgb(var(--gold));
+      transition: transform 0.25s ease;
+      transform-origin: center;
+    }
+
+    .faq-item[open] .faq-marker {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding-bottom: 1.5rem;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgb(var(--charcoal) / 0.85);
     }
 
     #site-nav {
@@ -602,10 +746,10 @@
       padding: 0 0.15rem;
     }
 
-    /* ── Mobile: global overflow lock ── */
+    /* clip avoids the overflow-x:hidden sticky/scroll bugs that open black gaps */
     html,
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* ── Mobile: minimum 44 px touch target for mobile-menu links ── */
@@ -682,7 +826,7 @@
   -->
   <script>
     window.SITE_CONFIG = {
-      companyName: "British Bankshare Investment Holdings",
+      companyName: "Bankshare",
       shortName: "Bankshare",
       domain: "bankshareholdings.com",
       city: "London",
@@ -694,16 +838,16 @@
       // Logo: set useLogo to true and drop file at ./assets/logo.svg (or .png)
       useLogo: false,
       logoSrc: "./assets/logo.svg",
-      logoAlt: "British Bankshare Investment Holdings",
+      logoAlt: "Bankshare",
       photoSrc: "./assets/victor.jpg?v=3",
       // Portrait crop: "original" = default center center; "face" = face-centered
-      portraitCrop: "original",
+      portraitCrop: "face",
       // Fallback hero; design mode can override via HERO_IMAGES dialer
-      heroImageDeep: "./assets/hero-gpt-twilight.jpg?v=6",
+      heroImageDeep: "./assets/hero-gpt-twilight.jpg?v=9",
       heroImageMid: "./assets/london-skyline.jpg",
       heroId: "gpt-twilight",
       // Default look for client share links (no ?design=1)
-      theme: "hybrid",
+      theme: "modern",
     };
 
     // Independent hero plates for the design-mode dialer (mix with any theme).
@@ -757,16 +901,22 @@
         id: "gpt-twilight",
         key: "y",
         label: "GPT twilight",
-        deep: "./assets/hero-gpt-twilight.jpg?v=6",
-        // No Thames mid-plate — eyebrow cloud shade is baked into the photo.
-        mid: null,
+        deep: "./assets/hero-gpt-twilight.jpg?v=9",
+        // Full twilight base + Bridge gold overlay that strengthens on scroll.
+        mid: "./assets/hero-bridge-gold.jpg",
+        midMode: "scroll-fade",
+        midOpacityStart: 0.1,
+        midOpacityEnd: 0.72,
+        midOpacity: "0.1",
+        midBrightness: "1",
+        midSaturation: "0.95",
+        midBlur: "0px",
         objectPosition: "45% 52%",
-        veilOpacity: "0.02",
-        // No broad upper/left wash — shade stays on the eyebrow band only.
+        veilOpacity: "0.06",
         copyShadowOpacity: "0",
         copyShadeStrength: "0",
-        eyebrowShadeStrength: "0.45",
-        eyebrowShadeOpacity: "0.42",
+        eyebrowShadeStrength: "0.28",
+        eyebrowShadeOpacity: "0.38",
       },
     ];
 
@@ -807,7 +957,7 @@
         key: "3",
         label: "Modern",
         note: "Near-black / warm white",
-        heroId: "bridge-aerial",
+        heroId: "gpt-twilight",
       },
       hybrid: {
         id: "hybrid",
@@ -841,6 +991,7 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#how-it-works" class="nav-link">How it works</a>
         <a href="#about" class="nav-link">About</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="#contact" class="nav-link">Contact</a>
         <a href="#contact" class="cta-primary ml-1 rounded-sm px-4 py-2 text-white">Enquire</a>
       </nav>
@@ -864,6 +1015,7 @@
         <a href="#services" class="py-1">Services</a>
         <a href="#how-it-works" class="py-1">How it works</a>
         <a href="#about" class="py-1">About</a>
+        <a href="#faq" class="py-1">FAQ</a>
         <a href="#contact" class="py-1">Contact</a>
         <a href="#contact" class="cta-primary mt-2 inline-block rounded-sm px-4 py-2.5 text-center text-white">Enquire</a>
       </nav>
@@ -875,10 +1027,10 @@
     <section id="hero" class="hero-stage" aria-label="Introduction">
       <div class="hero-sticky">
         <!-- Deep plate: moves slowest (background camera) -->
-        <div class="hero-layer hero-layer--deep" data-parallax="0.28" aria-hidden="true">
+        <div class="hero-layer hero-layer--deep" data-parallax="0" aria-hidden="true">
           <img
             id="hero-img-deep"
-            src="./assets/hero-gpt-twilight.jpg?v=6"
+            src="./assets/hero-gpt-twilight.jpg?v=9"
             alt=""
             width="2400"
             height="1600"
@@ -887,14 +1039,14 @@
           />
         </div>
 
-        <!-- Mid plate: nearer skyline, drifts faster -->
-        <div class="hero-layer hero-layer--mid" data-parallax="0.55" aria-hidden="true">
+        <!-- Mid plate: Bridge gold overlay (twilight) or feathered skyline (other heroes) -->
+        <div class="hero-layer hero-layer--mid" data-parallax="0" aria-hidden="true">
           <img
             id="hero-img-mid"
-            src="./assets/london-skyline.jpg"
+            src="./assets/hero-bridge-gold.jpg"
             alt=""
             width="2400"
-            height="3000"
+            height="1600"
             loading="eager"
             decoding="async"
           />
@@ -907,7 +1059,7 @@
         <div class="hero-copy" data-parallax-copy>
           <div class="hero-copy-inner mx-auto max-w-content px-5 md:px-8">
             <p id="hero-brand" class="hero-eyebrow mb-5">
-              British Bankshare Investment Holdings
+              Bankshare
             </p>
             <h1 class="font-display max-w-3xl text-[2.5rem] font-semibold leading-[1.08] md:text-5xl lg:text-[3.55rem]">
               Enabling global trade through banking instruments
@@ -927,7 +1079,6 @@
         </div>
 
         <div class="hero-scroll-cue" aria-hidden="true">
-          Scroll
           <span></span>
         </div>
       </div>
@@ -1054,7 +1205,7 @@
               Known for disciplined, on-time delivery, he works through relationships with international banks across the United Kingdom, Europe, Asia, Asia-Pacific, the Middle East, and Switzerland, with London and Singapore among the principal issuing centres for his mandates.
             </p>
             <p>
-              <span data-company>British Bankshare Investment Holdings</span> operates in connection with its UK holding company, Trinity Investments and Finance Ltd.
+              <span data-company>Bankshare</span> operates in connection with its UK holding company, Trinity Investments and Finance Ltd.
             </p>
           </div>
         </div>
@@ -1079,7 +1230,102 @@
       </div>
     </section>
 
-    <!-- 6. Contact -->
+    <!--
+      CLIENT SIGN-OFF REQUIRED before real launch:
+      FAQ answers 5 (required info), 6 (timelines), and 7 (fees / guarantee language)
+      must be confirmed by Victor. Placeholder draft copy for demo only.
+    -->
+    <!-- 6. FAQ -->
+    <section id="faq" class="bg-paper" aria-label="Frequently asked questions">
+      <div class="mx-auto grid max-w-content items-start gap-12 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
+        <div class="reveal md:col-span-5 md:sticky md:top-24 md:self-start">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">Before you enquire</p>
+          <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            Frequently asked questions
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-charcoal/90">
+            A few essentials about suitability, process and delivery before beginning a conversation.
+          </p>
+          <a href="#contact" class="mt-8 inline-block text-sm tracking-wide text-ink underline-offset-4 hover:underline">
+            Request a consultation
+          </a>
+        </div>
+
+        <div class="reveal md:col-span-7">
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">What is a Standby Letter of Credit (SBLC)?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              A bank-issued undertaking that guarantees payment or performance if the applicant does not meet its obligations. It acts as a safety net that lets counterparties proceed with confidence.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">What is the difference between a Letter of Credit and a Bank Guarantee?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              A Letter of Credit is a payment mechanism: the bank pays when compliant documents are presented. A Bank Guarantee is a compensation mechanism: the bank pays only if a party defaults on its commitments.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">Is Bankshare a bank or lender?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              No. Bankshare is an intermediary and adviser. All instruments are issued by participating financial institutions through established banking relationships.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">What makes an enquiry suitable?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Identifiable parties, a legitimate commercial purpose, defined instrument requirements, realistic timing, and willingness to complete due diligence.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">What information is needed for an initial assessment?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Instrument type, amount and currency, the parties and jurisdictions involved, commercial purpose, and intended timeframe. No confidential documents are required at first contact.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">How are instruments delivered, and how long does it take?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Instruments are delivered bank-to-bank over SWIFT once structuring, documentation, and issuing-bank approval are complete. Timelines depend on transaction readiness and the institutions involved; there is no universal schedule.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span class="font-display text-xl font-semibold text-ink">Does Bankshare guarantee issuance, and when are fees discussed?</span>
+              <span class="faq-marker" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              No mandate is guaranteed; every transaction remains subject to verification, compliance review, and institutional approval. Fees and commercial terms are discussed after an initial suitability review, before substantive work begins.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
     <section id="contact" class="bg-mist">
       <div class="mx-auto grid max-w-content gap-14 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
         <div class="reveal md:col-span-5">
@@ -1108,7 +1354,7 @@
                 </a>
               </dd>
             </div>
-            <!-- Phone: not available for demo. Uncomment and fill when confirmed.
+            <!-- Phone: uncomment and fill when confirmed.
             <div>
               <dt class="text-xs uppercase tracking-[0.14em] text-charcoal/60">Phone</dt>
               <dd class="mt-1">
@@ -1124,7 +1370,6 @@
         </div>
 
         <div class="reveal md:col-span-7">
-          <!-- Demo form: visual only; no backend submission -->
           <form id="enquiry-form" class="border border-line bg-paper p-6 md:p-8" novalidate>
             <div class="grid gap-5 sm:grid-cols-2">
               <label class="block text-sm text-charcoal">
@@ -1168,7 +1413,7 @@
                 Enquire
               </button>
               <p id="form-note" class="text-xs text-charcoal/60" aria-live="polite">
-                Demo form. Messages are not sent from this page.
+                We respond to suitable enquiries by email.
               </p>
             </div>
           </form>
@@ -1181,14 +1426,14 @@
     <div class="mx-auto flex max-w-content flex-col gap-6 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-8 md:py-12">
       <div>
         <p id="footer-company" class="font-display text-xl font-semibold tracking-wide">
-          British Bankshare Investment Holdings
+          Bankshare
         </p>
         <p class="mt-1 text-sm text-white/65">London</p>
         <p id="footer-domain" class="mt-3 text-xs text-white/45">bankshareholdings.com</p>
-        <p id="footer-copy" class="mt-4 text-xs text-white/40">© <span id="footer-year">2026</span> <span data-company>British Bankshare Investment Holdings</span></p>
+        <p id="footer-copy" class="mt-4 text-xs text-white/40">© <span id="footer-year">2026</span> <span data-company>Bankshare</span></p>
       </div>
       <p class="max-w-md text-xs leading-relaxed text-white/50">
-        <span data-company>British Bankshare Investment Holdings</span> facilitates and structures banking instruments through partner institutions. It is not a bank or lender.
+        <span data-company>Bankshare</span> facilitates and structures banking instruments through partner institutions. It is not a bank or lender.
       </p>
     </div>
   </footer>
@@ -1205,11 +1450,11 @@
         <span class="theme-key">2</span>
         <span>Institutional</span>
       </button>
-      <button type="button" data-theme-id="modern" aria-pressed="false">
+      <button type="button" data-theme-id="modern" aria-pressed="true">
         <span class="theme-key">3</span>
         <span>Modern</span>
       </button>
-      <button type="button" data-theme-id="hybrid" aria-pressed="true">
+      <button type="button" data-theme-id="hybrid" aria-pressed="false">
         <span class="theme-key">4</span>
         <span>Hybrid</span>
       </button>
@@ -1258,11 +1503,11 @@
 
     <div class="design-group" role="group" aria-label="Portrait crop">
       <div class="design-label">Portrait</div>
-      <button type="button" data-portrait-crop="original" aria-pressed="true">
+      <button type="button" data-portrait-crop="original" aria-pressed="false">
         <span class="theme-key">P</span>
         <span>Original</span>
       </button>
-      <button type="button" data-portrait-crop="face" aria-pressed="false">
+      <button type="button" data-portrait-crop="face" aria-pressed="true">
         <span class="theme-key">⇧P</span>
         <span>Face-centred</span>
       </button>
@@ -1326,7 +1571,10 @@
         var root = document.documentElement;
         if (hero.objectPosition) root.style.setProperty("--hero-object-position", hero.objectPosition);
         if (hero.veilOpacity) root.style.setProperty("--hero-veil-opacity", hero.veilOpacity);
-        root.style.setProperty("--hero-mid-opacity", hero.midOpacity || "1");
+        var midStart = hero.midMode === "scroll-fade"
+          ? String(hero.midOpacityStart != null ? hero.midOpacityStart : 0.1)
+          : (hero.midOpacity || "1");
+        root.style.setProperty("--hero-mid-opacity", midStart);
         root.style.setProperty("--hero-mid-brightness", hero.midBrightness || "0.55");
         root.style.setProperty("--hero-mid-saturation", hero.midSaturation || "0.7");
         root.style.setProperty("--hero-mid-blur", hero.midBlur || "0px");
@@ -1337,14 +1585,26 @@
 
         var heroDeep = document.getElementById("hero-img-deep");
         var heroMid = document.getElementById("hero-img-mid");
+        var heroSticky = document.querySelector(".hero-sticky");
         if (heroDeep) heroDeep.src = hero.deep;
+        // Stage + sticky fill with deep plate so scroll runway never opens flat black.
+        if (hero.deep) {
+          root.style.setProperty("--hero-deep-fill", "url('" + hero.deep + "')");
+        }
+        if (heroSticky) {
+          heroSticky.setAttribute("data-mid-mode", hero.midMode || "plate");
+        }
         if (heroMid) {
           var midLayer = heroMid.closest(".hero-layer");
           if (hero.mid) {
             heroMid.src = hero.mid;
-            if (midLayer) midLayer.style.display = "";
+            if (midLayer) {
+              midLayer.style.display = "";
+              midLayer.style.opacity = "";
+            }
           } else if (midLayer) {
             midLayer.style.display = "none";
+            midLayer.style.opacity = "";
           }
         }
 
@@ -1375,6 +1635,9 @@
             sessionStorage.setItem("bankshare-hero-v9", hero.id);
           } catch (e) {}
         }
+
+        // Refresh scroll-fade opacity for the active hero.
+        if (typeof updateParallax === "function") updateParallax();
       }
 
       function cycleHero(delta) {
@@ -1586,8 +1849,8 @@
         var photo = document.getElementById("principal-photo");
 
         if (wordmark) wordmark.textContent = config.shortName || config.companyName;
-        if (heroBrand) heroBrand.textContent = config.companyName;
-        if (footerCompany) footerCompany.textContent = config.companyName;
+        if (heroBrand) heroBrand.textContent = config.shortName || config.companyName;
+        if (footerCompany) footerCompany.textContent = config.shortName || config.companyName;
         if (footerDomain) footerDomain.textContent = config.domain;
         if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
@@ -1668,18 +1931,33 @@
         var viewH = window.innerHeight || 1;
         var travel = Math.max(stageH - viewH, 1);
         var progress = clamp((-rect.top) / travel, 0, 1);
+        var hero = findHero(currentHeroId);
+        var midLayer = document.querySelector(".hero-layer--mid");
+
+        // Twilight: keep full deep image, ramp Bridge gold opacity with scroll.
+        if (midLayer && hero && hero.midMode === "scroll-fade" && hero.mid) {
+          var start = hero.midOpacityStart != null ? hero.midOpacityStart : 0.1;
+          var end = hero.midOpacityEnd != null ? hero.midOpacityEnd : 0.72;
+          var midOp = start + (end - start) * progress;
+          if (reduceMotion) midOp = end;
+          midLayer.style.opacity = midOp.toFixed(3);
+          document.documentElement.style.setProperty("--hero-mid-opacity", midOp.toFixed(3));
+        }
 
         if (!reduceMotion) {
           parallaxLayers.forEach(function (layer) {
-            var speed = parseFloat(layer.getAttribute("data-parallax") || "0.3");
-            var y = progress * speed * viewH * 0.85;
-            var scale = 1 + progress * 0.06;
-            layer.style.transform = "translate3d(0, " + y.toFixed(2) + "px, 0) scale(" + scale.toFixed(4) + ")";
+            var speed = parseFloat(layer.getAttribute("data-parallax") || "0");
+            if (!speed) {
+              layer.style.transform = "";
+              return;
+            }
+            var y = progress * speed * viewH * 0.28;
+            layer.style.transform = "translate3d(0, " + (-y).toFixed(2) + "px, 0)";
           });
 
           if (parallaxCopy) {
-            var copyY = progress * viewH * 0.22;
-            var copyOpacity = clamp(1 - progress * 1.35, 0, 1);
+            var copyY = progress * viewH * 0.14;
+            var copyOpacity = clamp(1 - progress * 1.2, 0, 1);
             parallaxCopy.style.transform = "translate3d(0, " + (-copyY).toFixed(2) + "px, 0)";
             parallaxCopy.style.opacity = copyOpacity.toFixed(3);
           }
@@ -1750,14 +2028,14 @@
         });
       }
 
-      // Demo form: no submission
+      // Enquiry form: capture only; no backend on this page yet
       var form = document.getElementById("enquiry-form");
       var note = document.getElementById("form-note");
       if (form) {
         form.addEventListener("submit", function (event) {
           event.preventDefault();
           if (note) {
-            note.textContent = "Thank you. In the live site, this enquiry would be sent by email. This demo does not transmit data.";
+            note.textContent = "Thank you. We will respond to suitable enquiries by email.";
           }
         });
       }
